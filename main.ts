@@ -1,7 +1,9 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const name = readdirSync("/input")[0];
-const data = readFileSync("/input/" + name);
+const inputDir = process.env.MAKEFUN_INPUT_DIR ?? "/input";
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const name = readdirSync(inputDir)[0];
+const data = readFileSync(inputDir + "/" + name);
 
 // One pass over the raw bytes implementing the brief's scanner to the
 // letter: a double-quote toggles the quoted flag wherever it stands,
@@ -32,6 +34,6 @@ for (let i = 0; i < data.length; i++) {
 }
 
 writeFileSync(
-    "/output/" + name.replace(/\.in$/, ".out"),
+    outputDir + "/" + name.replace(/\.in$/, ".out"),
     counts.join("\n") + "\n"
 );
