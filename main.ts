@@ -26,10 +26,10 @@ for (let i = 0; i < data.length; i++) {
         if (quoted && data[i + 1] === 34) {
             i++;
         } else {
-            quoted = !quoted;
+            quoted = quoted ? false : true;
         }
     } else if (byte === 44 && !quoted) {
-        fields++;
+        fields += 1;
     }
 }
 
